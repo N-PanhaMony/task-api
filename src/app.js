@@ -1,9 +1,15 @@
 import express from 'express';
 
+import tasksRouter from './routes/tasks.js';
+
+
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use('/api/v1/tasks', tasksRouter);
+
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'API is healthy' ,time : new Date().toISOString()});    
@@ -53,6 +59,8 @@ app.use((req, res) => {
         time : new Date().toISOString() });
 
  });
+
+
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
